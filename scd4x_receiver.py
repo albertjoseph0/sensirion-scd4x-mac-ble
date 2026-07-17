@@ -1,4 +1,5 @@
 import asyncio
+from datetime import datetime
 from bleak import BleakScanner
 
 SENSIRION_COMPANY_ID = 1749  # 0x06D5
@@ -28,7 +29,8 @@ def detection_callback(device, advertisement_data):
                 humidity = decode_humidity(raw_humidity)
                 co2 = raw_co2
                 
-                print(f"Gadget ID: {device_id} ({device.name or 'SCD4x'})")
+                timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                print(f"[{timestamp}] Gadget ID: {device_id} ({device.name or 'SCD4x'})")
                 print(f"  CO2:         {co2} ppm")
                 print(f"  Temperature: {temp:.2f} °F")
                 print(f"  Humidity:    {humidity:.2f} %")
