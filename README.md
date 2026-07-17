@@ -61,6 +61,12 @@ Gadget ID: 8D6D (MyCO2)
 
 Press `Ctrl+C` at any time to stop scanning.
 
+## Credits & References
+
+This implementation was reverse-engineered and built based on the official Sensirion libraries:
+- [Sensirion / arduino-ble-gadget](https://github.com/Sensirion/arduino-ble-gadget) – The firmware codebase running on the ESP32 that broadcasts the sensor data.
+- [Sensirion / arduino-upt-core](https://github.com/Sensirion/arduino-upt-core) – The core library containing the shared layouts and decoding formulas for the Sensirion UPT ecosystem.
+
 ## License
 
 This project is licensed under the MIT License.
